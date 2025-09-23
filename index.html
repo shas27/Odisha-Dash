@@ -95,10 +95,7 @@
                     <i class="fa fa-bars"></i>
                 </a>
 
-                <!-- Removed search form as requested -->
-
                 <div class="navbar-nav align-items-center ms-auto">
-                    <!-- Keep only user dropdown -->
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                             <img
@@ -115,13 +112,18 @@
                             <a href="#" class="dropdown-item">My Profile</a>
                             <a href="#" class="dropdown-item">Settings</a>
                             <a href="#" class="dropdown-item">Log Out</a>
+<!-- Add this button inside your content or navbar for the Install prompt -->
+<button id="installAppBtn" style="display:none; position: fixed; bottom: 20px; right: 20px; z-index: 1000;" class="btn btn-primary">
+  Install App
+</button>
+
                         </div>
                     </div>
                 </div>
             </nav>
             <!-- Navbar End -->
 
-            <!-- Unified Widgets Section -->
+                 <!-- Unified Widgets Section -->
             <div class="container-fluid pt-4 px-4">
                 <div class="row g-4">
                     <!-- Today's Waste Disposed -->
@@ -491,14 +493,24 @@
     </div>
 
     <!-- JavaScript Libraries -->
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="chart.min.js"></script>
     <script src="easing.min.js"></script>
     <script src="waypoints.min.js"></script>
-
-    <!-- Template Javascript -->
     <script src="main.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(function(registration) {
+            console.log('ServiceWorker registration successful:', registration);
+          })
+          .catch(function(error) {
+            console.log('ServiceWorker registration failed:', error);
+          });
+      }
+    </script>
 </body>
-
 </html>
