@@ -51,32 +51,6 @@
         loop: true,
         nav: false
     });
-
-    // App install prompt logic
-    let deferredPrompt;
-    const installBtn = document.getElementById('installAppBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        if (installBtn) {
-            installBtn.style.display = 'block'; // Show install button
-        }
-    });
-    if (installBtn) {
-        installBtn.addEventListener('click', async () => {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-                console.log('User accepted the install prompt');
-            } else {
-                console.log('User dismissed the install prompt');
-            }
-            deferredPrompt = null;
-            installBtn.style.display = 'none'; // Hide the install button
-        });
-    }
-
     // Charts (assuming your canvas elements exist)
     var ctx1 = $("#worldwide-sales").get(0).getContext('2d');
     var myChart1 = new Chart(ctx1, {
@@ -208,3 +182,4 @@
     });
 
 })(jQuery);
+
